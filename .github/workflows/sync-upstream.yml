@@ -1,0 +1,21 @@
+# Keeps this fork's master in step with Raphire/Win11Debloat.
+# Needs the SYNC_TOKEN secret: a fine-grained token for this repo only, with
+# Contents + Workflows read/write (upstream's own workflow files change, and
+# the built-in GITHUB_TOKEN isn't allowed to push those).
+name: Sync from upstream
+on:
+  schedule:
+    - cron: '17 9 * * *'   # daily, 09:17 UTC (3:17 AM Chicago)
+  workflow_dispatch:        # "Run workflow" button for an immediate sync
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge Raphire/Win11Debloat master into this fork
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/merge-upstream" \
+            -f branch=master --jq '"\(.merge_type): \(.message)"'
