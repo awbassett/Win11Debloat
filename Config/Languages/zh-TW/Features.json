@@ -27,6 +27,13 @@
       "UndoLabel": "啟用遙測、追蹤與目標式廣告",
       "ApplyUndoText": "正在啟用遙測與診斷資料收集"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "停用 Microsoft Defender 自動傳送可疑檔案的功能",
+      "ToolTip": "停用 Windows 安全性中的「自動提交樣本」，阻止 Microsoft Defender 自動將可疑檔案傳送給 Microsoft 進行分析。警告：這會降低 Defender 的防護能力，因為「初次出現時封鎖」(Block at First Sight) 功能也會一併停用，而該功能可在數秒內封鎖新的惡意軟體。此功能會使用原則，因此某些設定可能會呈現灰色或顯示「由您的組織管理」。",
+      "ApplyText": "正在停用 Microsoft Defender 自動傳送可疑檔案的功能（同時會停用「初次出現時封鎖」）",
+      "UndoLabel": "啟用 Microsoft Defender 自動傳送可疑檔案的功能",
+      "ApplyUndoText": "正在還原 Microsoft Defender 自動傳送可疑檔案的功能"
+    },
     "DisableSuggestions": {
       "Label": "停用 Windows 各處的提示、技巧與建議內容",
       "ToolTip": "此設定會移除 Windows 中許多惱人的干擾，包括通知、提醒、廣告及其他干擾，也會阻止自動安裝建議的應用程式。",
@@ -456,26 +463,26 @@
       "ApplyUndoText": "正在將工作列設為在所有工作列上顯示應用程式圖示"
     },
     "ExplorerToHome": {
-      "Label": "將檔案總管的預設開啟位置變更為「首頁」",
-      "ApplyText": "正在將檔案總管的預設開啟位置變更為「首頁」"
+      "Label": "將檔案總管的預設開啟位置變更為「常用」",
+      "ApplyText": "正在將檔案總管的預設開啟位置變更為「常用」"
     },
     "ExplorerToThisPC": {
       "Label": "將檔案總管的預設開啟位置變更為「本機」",
       "ApplyText": "正在將檔案總管的預設開啟位置變更為「本機」",
-      "UndoLabel": "將檔案總管的預設開啟位置變更為「首頁」",
-      "ApplyUndoText": "正在將檔案總管的預設開啟位置變更為「首頁」"
+      "UndoLabel": "將檔案總管的預設開啟位置變更為「常用」",
+      "ApplyUndoText": "正在將檔案總管的預設開啟位置變更為「常用」"
     },
     "ExplorerToDownloads": {
       "Label": "將檔案總管的預設開啟位置變更為「下載」",
       "ApplyText": "正在將檔案總管的預設開啟位置變更為「下載」",
-      "UndoLabel": "將檔案總管的預設開啟位置變更為「首頁」",
-      "ApplyUndoText": "正在將檔案總管的預設開啟位置變更為「首頁」"
+      "UndoLabel": "將檔案總管的預設開啟位置變更為「常用」",
+      "ApplyUndoText": "正在將檔案總管的預設開啟位置變更為「常用」"
     },
     "ExplorerToOneDrive": {
       "Label": "將檔案總管的預設開啟位置變更為「OneDrive」",
       "ApplyText": "正在將檔案總管的預設開啟位置變更為「OneDrive」",
-      "UndoLabel": "將檔案總管的預設開啟位置變更為「首頁」",
-      "ApplyUndoText": "正在將檔案總管的預設開啟位置變更為「首頁」"
+      "UndoLabel": "將檔案總管的預設開啟位置變更為「常用」",
+      "ApplyUndoText": "正在將檔案總管的預設開啟位置變更為「常用」"
     },
     "ShowKnownFileExt": {
       "Label": "顯示已知檔案類型的副檔名",
@@ -499,11 +506,11 @@
       "ApplyUndoText": "正在從檔案總管瀏覽窗格顯示重複的可移除磁碟機項目"
     },
     "HideHome": {
-      "Label": "從瀏覽窗格隱藏「首頁」",
-      "ToolTip": "從檔案總管瀏覽窗格隱藏「首頁」區段。警告：這可能會導致快速存取連結無法更新，直到您重新啟動電腦或檔案總管。",
-      "ApplyText": "正在從檔案總管瀏覽窗格隱藏「首頁」區段",
-      "UndoLabel": "在瀏覽窗格中顯示「首頁」",
-      "ApplyUndoText": "正在檔案總管瀏覽窗格中顯示「首頁」區段"
+      "Label": "從瀏覽窗格隱藏「常用」",
+      "ToolTip": "從檔案總管瀏覽窗格隱藏「常用」區段。警告：這可能會導致快速存取連結無法更新，直到您重新啟動電腦或檔案總管。",
+      "ApplyText": "正在從檔案總管瀏覽窗格隱藏「常用」區段",
+      "UndoLabel": "在瀏覽窗格中顯示「常用」",
+      "ApplyUndoText": "正在檔案總管瀏覽窗格中顯示「常用」區段"
     },
     "HideGallery": {
       "Label": "從瀏覽窗格隱藏「圖庫」",
@@ -762,7 +769,7 @@
       "Label": "開啟檔案總管至",
       "ToolTip": "此設定可讓您選擇檔案總管的預設開啟位置。",
       "Values": {
-        "ExplorerToHome": "首頁 (預設)",
+        "ExplorerToHome": "常用 (預設)",
         "ExplorerToThisPC": "本機",
         "ExplorerToDownloads": "下載",
         "ExplorerToOneDrive": "OneDrive"

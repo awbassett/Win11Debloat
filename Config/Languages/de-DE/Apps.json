@@ -175,6 +175,10 @@
     "FriendlyName": "Actipro-Apps (Code Writer)",
     "Description": "Actipro-Apps, darunter der Text- und Code-Editor Code Writer"
   },
+  "AdobeSystemsIncorporated.AdobeCreativeCloudExpress": {
+    "FriendlyName": "Adobe Express",
+    "Description": "Design-App von Adobe zum Erstellen von Social-Media-Beiträgen, Flyern und Videos"
+  },
   "AdobeSystemsIncorporated.AdobePhotoshopExpress": {
     "FriendlyName": "Adobe Express Photos",
     "Description": "Fotos bearbeiten, Objekte und Hintergründe entfernen und Screenshots kommentieren"
@@ -323,6 +327,10 @@
     "FriendlyName": "TuneIn Radio",
     "Description": "Live-Radio, Sport, Nachrichten und Podcasts streamen"
   },
+  "5319275A.WhatsAppDesktop": {
+    "FriendlyName": "WhatsApp",
+    "Description": "Messaging-App von Meta mit Sprach- und Videoanrufen"
+  },
   "WinZipUniversal": {
     "FriendlyName": "WinZip Universal",
     "Description": "Hilfsprogramm zum Komprimieren und Entpacken von Dateien (Version für die Universelle Windows-Plattform)"
@@ -380,7 +388,7 @@
     "Description": "Screenshots aufnehmen, mit Anmerkungen versehen, speichern und freigeben"
   },
   "Microsoft.StartExperiencesApp": {
-    "FriendlyName": "Start Experiences-App",
+    "FriendlyName": "Start Experiences App",
     "Description": "Diese App betreibt „Mein Feed“ von Windows-Widgets"
   },
   "Microsoft.SurfaceHub": {

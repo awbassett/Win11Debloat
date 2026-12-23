@@ -27,6 +27,13 @@
       "UndoLabel": "Habilitar telemetria, rastreamento e anúncios direcionados",
       "ApplyUndoText": "Habilitando telemetria e coleta de dados de diagnóstico"
     },
+    "DisableDefenderSampleSubmission": {
+      "Label": "Desabilitar o envio automático de arquivos suspeitos pelo Defender",
+      "ToolTip": "Desabilita a opção 'Envio automático de amostra' na Segurança do Windows e impede que o Microsoft Defender envie automaticamente arquivos suspeitos à Microsoft para análise. Aviso: isso reduz a proteção do Defender, pois também desabilita o 'Bloqueio à primeira vista' (Block at First Sight), que bloqueia novos malwares em segundos. Esta funcionalidade usa políticas, então algumas configurações podem aparecer esmaecidas ou exibir \"Gerenciado pela sua organização\".",
+      "ApplyText": "Desabilitando o envio automático de arquivos suspeitos pelo Defender (isso também desabilita o 'Bloqueio à primeira vista')",
+      "UndoLabel": "Habilitar o envio automático de arquivos suspeitos pelo Defender",
+      "ApplyUndoText": "Restaurando o envio automático de arquivos suspeitos pelo Defender"
+    },
     "DisableSuggestions": {
       "Label": "Desabilitar dicas, truques e conteúdo sugerido em todo o Windows",
       "ToolTip": "Esta configuração remove muitas distrações irritantes do Windows, como notificações, lembretes, anúncios e outras interrupções. Também impede a instalação automática de apps sugeridos.",
@@ -456,26 +463,26 @@
       "ApplyUndoText": "Definindo a barra de tarefas para mostrar ícones de apps em todas as barras de tarefas"
     },
     "ExplorerToHome": {
-      "Label": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Inicial'",
-      "ApplyText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Inicial'"
+      "Label": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Início'",
+      "ApplyText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Início'"
     },
     "ExplorerToThisPC": {
       "Label": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Este Computador'",
       "ApplyText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Este Computador'",
-      "UndoLabel": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Inicial'",
-      "ApplyUndoText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Inicial'"
+      "UndoLabel": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Início'",
+      "ApplyUndoText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Início'"
     },
     "ExplorerToDownloads": {
       "Label": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Downloads'",
       "ApplyText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Downloads'",
-      "UndoLabel": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Inicial'",
-      "ApplyUndoText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Inicial'"
+      "UndoLabel": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Início'",
+      "ApplyUndoText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Início'"
     },
     "ExplorerToOneDrive": {
       "Label": "Alterar a localização padrão que o Explorador de Arquivos abre para 'OneDrive'",
       "ApplyText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'OneDrive'",
-      "UndoLabel": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Inicial'",
-      "ApplyUndoText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Inicial'"
+      "UndoLabel": "Alterar a localização padrão que o Explorador de Arquivos abre para 'Início'",
+      "ApplyUndoText": "Alterando a localização padrão que o Explorador de Arquivos abre para, para 'Início'"
     },
     "ShowKnownFileExt": {
       "Label": "Mostrar extensões de arquivo para tipos de arquivo conhecidos",
@@ -499,11 +506,11 @@
       "ApplyUndoText": "Mostrando entradas duplicadas de unidades removíveis do painel de navegação do Explorador de Arquivos"
     },
     "HideHome": {
-      "Label": "Ocultar 'Inicial' do painel de navegação",
-      "ToolTip": "Oculta a seção 'Inicial' do painel de navegação do Explorador de Arquivos. Aviso: os atalhos do Acesso rápido podem não ser atualizados até você reiniciar o PC ou o Explorador de Arquivos.",
-      "ApplyText": "Ocultando a seção 'Inicial' do painel de navegação do Explorador de Arquivos",
-      "UndoLabel": "Mostrar 'Inicial' do painel de navegação",
-      "ApplyUndoText": "Mostrando a seção 'Inicial' do painel de navegação do Explorador de Arquivos"
+      "Label": "Ocultar 'Início' do painel de navegação",
+      "ToolTip": "Oculta a seção 'Início' do painel de navegação do Explorador de Arquivos. Aviso: os atalhos do Acesso rápido podem não ser atualizados até você reiniciar o PC ou o Explorador de Arquivos.",
+      "ApplyText": "Ocultando a seção 'Início' do painel de navegação do Explorador de Arquivos",
+      "UndoLabel": "Mostrar 'Início' do painel de navegação",
+      "ApplyUndoText": "Mostrando a seção 'Início' do painel de navegação do Explorador de Arquivos"
     },
     "HideGallery": {
       "Label": "Ocultar 'Galeria' do painel de navegação",
@@ -762,7 +769,7 @@
       "Label": "Abrir Explorador de Arquivos em",
       "ToolTip": "Esta configuração permite que você escolha a localização padrão que o Explorador de Arquivos abre.",
       "Values": {
-        "ExplorerToHome": "Inicial (Padrão)",
+        "ExplorerToHome": "Início (Padrão)",
         "ExplorerToThisPC": "Este Computador",
         "ExplorerToDownloads": "Downloads",
         "ExplorerToOneDrive": "OneDrive"
