@@ -1,6 +1,7 @@
 # The functions that Features.json can name in ApplyFunction and UndoFunction, for work that a
 # registry file or a fixed RemoveApps list cannot express. Each one takes no parameters, reads its
-# target from $script:Params, writes its own progress header and returns $true on success.
+# target from $script:Params, writes its own progress header and returns $true on success. A function
+# may throw, for example when the target profile cannot be found; the caller reports that as a failure.
 
 <#
     .SYNOPSIS
@@ -65,6 +66,8 @@ function Remove-UserSelectedApps {
 
     if ($appsList.Count -eq 0) {
         Write-Host "No valid apps were selected for removal" -ForegroundColor Yellow
+        # Later steps must not treat this as an applied change
+        [void]$script:Params.Remove('RemoveApps')
         return $true
     }
 
@@ -156,13 +159,10 @@ function Disable-WindowsSubsystemForLinux {
 #>
 function Clear-StartMenu {
     $applyText = Get-Translation -Key 'ClearStart' -Field 'ApplyText' -Section 'Features'
-    Write-Host "> $applyText for user $(Get-UserName)..."
-    $startMenuBinFile = Get-StartMenuBinPathForUser -UserName (Get-UserName)
-    if (-not [string]::IsNullOrWhiteSpace($startMenuBinFile)) {
-        return (Replace-StartMenu -startMenuBinFile $startMenuBinFile)
-    }
-    Write-Warning "Unable to apply '$applyText': the Start menu path for user $(Get-UserName) could not be resolved."
-    return $false
+    $profileName = Get-TargetProfileName
+    $displayName = if ($profileName) { $profileName } else { Get-UserName }
+    Write-Host "> $applyText for user $displayName..."
+    return (Replace-StartMenu -startMenuBinFile (Get-StartMenuBinPathForUser -UserName $profileName))
 }
 
 <#
@@ -171,13 +171,10 @@ function Clear-StartMenu {
 #>
 function Set-StartMenuTemplate {
     $applyText = Get-Translation -Key 'ReplaceStart' -Field 'ApplyText' -Section 'Features'
-    Write-Host "> $applyText for user $(Get-UserName)..."
-    $startMenuBinFile = Get-StartMenuBinPathForUser -UserName (Get-UserName)
-    if (-not [string]::IsNullOrWhiteSpace($startMenuBinFile)) {
-        return (Replace-StartMenu -startMenuBinFile $startMenuBinFile -startMenuTemplate $script:Params.Item("ReplaceStart"))
-    }
-    Write-Warning "Unable to apply '$applyText': the Start menu path for user $(Get-UserName) could not be resolved."
-    return $false
+    $profileName = Get-TargetProfileName
+    $displayName = if ($profileName) { $profileName } else { Get-UserName }
+    Write-Host "> $applyText for user $displayName..."
+    return (Replace-StartMenu -startMenuBinFile (Get-StartMenuBinPathForUser -UserName $profileName) -startMenuTemplate $script:Params.Item("ReplaceStart"))
 }
 
 <#
@@ -199,12 +196,7 @@ function Disable-StoreSearchSuggestions {
     }
 
     Write-Host "> Disabling Microsoft Store search suggestions for user $(Get-UserName)..."
-    $storeDb = Get-StoreAppsDatabasePathForUser -UserName (Get-UserName)
-    if ($storeDb) {
-        return (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase $storeDb)
-    }
-    Write-Warning "Unable to disable Microsoft Store search suggestions because the Store database for user $(Get-UserName) could not be resolved."
-    return $false
+    return (Set-StoreSearchSuggestionsDisabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName)))
 }
 
 <#
@@ -218,10 +210,5 @@ function Enable-StoreSearchSuggestions {
     }
 
     Write-Host "> Re-enabling Microsoft Store search suggestions for user $(Get-UserName)..."
-    $storeDb = Get-StoreAppsDatabasePathForUser -UserName (Get-UserName)
-    if ($storeDb) {
-        return (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase $storeDb)
-    }
-    Write-Warning "Unable to re-enable Microsoft Store search suggestions because the Store database for user $(Get-UserName) could not be resolved."
-    return $false
+    return (Set-StoreSearchSuggestionsEnabled -StoreAppsDatabase (Get-StoreAppsDatabasePathForUser -UserName (Get-TargetProfileName)))
 }

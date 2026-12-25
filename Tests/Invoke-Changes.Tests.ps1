@@ -23,6 +23,7 @@ BeforeAll {
 
     . (Join-Path $PSScriptRoot '..\Scripts\FileIO\Import-LanguageFile.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Windows-BuildHelpers.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetProfileName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\AppRemoval\Get-PrimaryAppId.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-RebootFeatureLabels.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\Features\Feature-Actions.ps1')
@@ -152,6 +153,21 @@ Describe 'Invoke-FeatureApply' {
 
         Should -Invoke Generate-AppsList -Times 1 -Exactly
         Should -Invoke Remove-SelectedApps -Times 0 -Exactly
+    }
+
+    It 'keeps RemoveApps selected only when there is an app to remove (<Count> apps)' -ForEach @(
+        @{ Count = 0; Apps = @() }
+        @{ Count = 1; Apps = @('One.App') }
+    ) {
+        # $PSBoundParameters is a generic dictionary whose Remove() returns a Boolean, unlike Hashtable.Remove()
+        $script:Params = [System.Collections.Generic.Dictionary[string, object]]::new()
+        $script:Params['RemoveApps'] = $true
+        Mock Generate-AppsList { $Apps }
+
+        $result = @(Invoke-FeatureApply -FeatureId 'RemoveApps')
+
+        $result | Should -Be @($true)
+        $script:Params.ContainsKey('RemoveApps') | Should -Be ($Count -gt 0)
     }
 
     It 'passes a non-empty generated selection to app removal' {
@@ -299,8 +315,8 @@ Describe 'Invoke-FeatureApply' {
         Should -Invoke Replace-StartMenu -Times 1 -Exactly -ParameterFilter { $startMenuBinFile -eq 'start.bin' -and -not $startMenuTemplate }
         Should -Invoke Replace-StartMenu -Times 1 -Exactly -ParameterFilter { $startMenuBinFile -eq 'start.bin' -and $startMenuTemplate -eq 'template.bin' }
 
-        Mock Get-StartMenuBinPathForUser { $null }
-        Invoke-FeatureApply -FeatureId 'ClearStart'
+        Mock Get-StartMenuBinPathForUser { throw 'Unable to find user directory path' }
+        Invoke-FeatureApply -FeatureId 'ClearStart' | Should -BeFalse
         Should -Invoke Replace-StartMenu -Times 2 -Exactly
     }
 
@@ -321,10 +337,11 @@ Describe 'Invoke-FeatureApply' {
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 0 -Exactly
     }
 
-    It 'does not update Store search suggestions when the current user database cannot be resolved' {
-        Mock Get-StoreAppsDatabasePathForUser { $null }
+    It 'reports a failure when the Store database of the target user cannot be resolved' {
+        $script:Params = @{ User = 'Alice' }
+        Mock Get-StoreAppsDatabasePathForUser { throw 'Unable to find user directory path' }
 
-        Invoke-FeatureApply -FeatureId 'DisableStoreSearchSuggestions'
+        Invoke-FeatureApply -FeatureId 'DisableStoreSearchSuggestions' | Should -BeFalse
 
         Should -Invoke Set-StoreSearchSuggestionsDisabled -Times 0 -Exactly
     }
@@ -836,6 +853,26 @@ Describe 'Invoke-AllChanges build gate' {
         $labels = @(Get-RebootFeatureLabels)
         $labels | Should -Contain 'Legacy'
         $labels | Should -Not -Contain 'Modern'
+    }
+
+    It 'lists the features that require a reboot once for <Target>' -ForEach @(
+        @{ Target = 'the current user'; Extra = @{} }
+        @{ Target = 'another user'; Extra = @{ User = 'Alice' } }
+        @{ Target = 'Sysprep'; Extra = @{ Sysprep = $true } }
+    ) {
+        Mock Invoke-ApplyFeatures { foreach ($id in $FeatureIds) { $script:CompletedFeatures[$id] = 'Label' } }
+        Mock Get-CurrentWindowsBuild { 26200 }
+        Mock Get-Translation { $Key }
+        Mock Write-Host {}
+        $script:ControlParams = @('User', 'Sysprep')
+        $script:Params = @{ Legacy = $true; Anyone = $true } + $Extra
+        $script:Features['Legacy'].MaxVersion = $null
+        $script:Features['Legacy'] | Add-Member -NotePropertyName RequiresReboot -NotePropertyValue $true
+
+        Invoke-AllChanges
+
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -like '*requires a reboot*' }
+        Should -Invoke Write-Host -Times 1 -Exactly -ParameterFilter { $Object -eq "Warning: 'Legacy' requires a reboot to take full effect" }
     }
 
     It 'does not write anything to the output when it skips a feature' {

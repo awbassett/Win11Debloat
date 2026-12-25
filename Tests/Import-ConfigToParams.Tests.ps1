@@ -48,6 +48,97 @@ Describe 'Import-ConfigToParams' {
 
         $script:Params['SkipRegistryBackup'] | Should -BeTrue
     }
+
+    It 'refuses a config for another user without a username (<Text>) and leaves the parameters unchanged' -ForEach @(
+        @{ Text = 'missing'; Username = '' }
+        @{ Text = 'null'; Username = ', { "Name": "OtherUsername", "Value": null }' }
+        @{ Text = 'empty'; Username = ', { "Name": "OtherUsername", "Value": "" }' }
+        @{ Text = 'spaces'; Username = ', { "Name": "OtherUsername", "Value": "   " }' }
+    ) {
+        $path = Join-Path $TestDrive 'other-user.json'
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ { "Name": "DisableTelemetry", "Value": true } ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": 1 }' + $Username + ' ] }')
+
+        { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw "*'Other User' (UserSelectionIndex 1) requires an 'OtherUsername' value*"
+
+        $script:Params.Count | Should -Be 0
+    }
+
+    It 'refuses <Text> before changing any parameter' -ForEach @(
+        @{ Text = 'a list as user index'; Deployment = '{ "Name": "UserSelectionIndex", "Value": [1] }, { "Name": "OtherUsername", "Value": "jdoe" }'; Message = '*UserSelectionIndex must be*' }
+        @{ Text = 'a list as scope index'; Deployment = '{ "Name": "AppRemovalScopeIndex", "Value": [0] }'; Message = '*AppRemovalScopeIndex must be*' }
+        @{ Text = 'a null entry'; Deployment = '{ "Name": "UserSelectionIndex", "Value": 0 }, null'; Message = '*Deployment entries must contain Name and Value*' }
+    ) {
+        $path = Join-Path $TestDrive 'malformed.json'
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ ' + $Deployment + ' ] }')
+
+        { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw $Message
+
+        $script:Params.Count | Should -Be 0
+    }
+
+    It 'imports a username that is written as a number' {
+        $path = Join-Path $TestDrive 'numeric-user.json'
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value '{ "Version": "1.0", "Deployment": [ { "Name": "UserSelectionIndex", "Value": "1" }, { "Name": "OtherUsername", "Value": 123 } ] }'
+
+        Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+        $script:Params['User'] | Should -Be '123'
+    }
+
+    It 'reads the given file when its name has brackets, not a similar one' {
+        foreach ($name in 'config[1]', 'config1') {
+            $json = '{ "Version": "1.0", "Deployment": [ { "Name": "UserSelectionIndex", "Value": 1 }, { "Name": "OtherUsername", "Value": "' + $name + '" } ] }'
+            Set-Content -LiteralPath (Join-Path $TestDrive "$name.json") -Encoding UTF8 -Value $json
+        }
+
+        Import-ConfigToParams -ConfigPath (Join-Path $TestDrive 'config[1].json') -CurrentBuild 22631 | Out-Null
+
+        $script:Params['User'] | Should -Be 'config[1]'
+    }
+
+    It 'names all skipped tweaks in one warning' {
+        $script:Features['DisableRecall'].MinVersion = '26100'
+        $script:Features['DisableSnapLayouts'].MinVersion = '26200'
+        $script:Features['DisableModernStandbyNetworking'] = [PSCustomObject]@{ FeatureId = 'DisableModernStandbyNetworking'; MinVersion = $null; MaxVersion = $null }
+        $path = Join-Path $TestDrive 'newer-windows.json'
+        $tweaks = 'DisableRecall', 'DisableTelemetry', 'DisableSnapLayouts', 'DisableModernStandbyNetworking' | ForEach-Object { '{ "Name": "' + $_ + '", "Value": true }' }
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Tweaks": [ ' + ($tweaks -join ', ') + ', { "Name": "DisableWidgets", "Value": false } ] }')
+        Mock Write-Warning {}
+
+        Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 | Out-Null
+
+        @($script:Params.Keys) | Should -Be 'DisableTelemetry'
+        Should -Invoke Write-Warning -Times 1 -Exactly
+        Should -Invoke Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -like '*: DisableRecall, DisableSnapLayouts, DisableModernStandbyNetworking' }
+    }
+
+    It '<Result> a config for <ConfigTarget> with <Passed>' -ForEach @(
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'alice'; Index = 1; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'refuses'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'refuses'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User Alice'; Params = @{ User = 'Alice' } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = '-User " Alice "'; Params = @{ User = ' Alice ' } }
+        @{ Result = 'accepts'; ConfigTarget = 'alice'; Index = 1; Scope = 2; Passed = 'no target'; Params = @{} }
+        @{ Result = 'accepts'; ConfigTarget = 'Sysprep'; Index = 2; Scope = 0; Passed = '-Sysprep'; Params = @{ Sysprep = $true } }
+        @{ Result = 'accepts'; ConfigTarget = 'the current user'; Index = 0; Scope = 0; Passed = '-User bob'; Params = @{ User = 'bob' } }
+        @{ Result = 'accepts'; ConfigTarget = 'the current user only'; Index = 0; Scope = 1; Passed = 'no target'; Params = @{} }
+    ) {
+        $script:Params = $Params.Clone()
+        $path = Join-Path $TestDrive 'target.json'
+        Set-Content -LiteralPath $path -Encoding UTF8 -Value ('{ "Version": "1.0", "Apps": [ "Some.App" ], "Deployment": [ { "Name": "UserSelectionIndex", "Value": ' + $Index + ' }, { "Name": "OtherUsername", "Value": "alice" }, { "Name": "AppRemovalScopeIndex", "Value": ' + $Scope + ' } ] }')
+
+        if ($Result -eq 'refuses') {
+            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Throw '*but the command line targets*'
+        }
+        else {
+            { Import-ConfigToParams -ConfigPath $path -CurrentBuild 22631 } | Should -Not -Throw
+        }
+
+        foreach ($name in $Params.Keys) { "$($script:Params[$name])".Trim() | Should -Be "$($Params[$name])".Trim() }
+        if ($Params.Count -and $Result -eq 'refuses') { @($script:Params.Keys | Where-Object { $_ -in 'User', 'Sysprep' }) | Should -HaveCount 1 }
+    }
 }
 
 Describe 'Test-ConfigConsistency' {
@@ -167,6 +258,45 @@ Describe 'Test-ConfigConsistency' {
             )
         }
         Test-ConfigConsistency -Config $config | Should -Match "requires an 'OtherUsername' value"
+    }
+
+    It 'reports an error for Other User without a username, whatever the app removal scope (<Text>)' -ForEach @(
+        @{ Text = 'no scope, no username'; Extra = @() }
+        @{ Text = 'no scope, blank username'; Extra = @(@{ Name = 'OtherUsername'; Value = '   ' }) }
+        @{ Text = 'all users, no username'; Extra = @(@{ Name = 'AppRemovalScopeIndex'; Value = 0 }) }
+        @{ Text = 'all users, blank username'; Extra = @(@{ Name = 'AppRemovalScopeIndex'; Value = 0 }, @{ Name = 'OtherUsername'; Value = '' }) }
+    ) {
+        $config = [PSCustomObject]@{ Version = '1.0'; Deployment = @(@{ Name = 'UserSelectionIndex'; Value = 1 }) + $Extra }
+
+        Test-ConfigConsistency -Config $config | Should -Match "requires an 'OtherUsername' value"
+    }
+
+    It 'does not accept <Text> as a username' -ForEach @(
+        @{ Text = 'a list'; Value = @('Ann', 'Lee') }
+        @{ Text = 'true'; Value = $true }
+        @{ Text = 'an object'; Value = [PSCustomObject]@{ Name = 'jdoe' } }
+    ) {
+        $config = [PSCustomObject]@{
+            Version = '1.0'
+            Deployment = @(@{ Name = 'UserSelectionIndex'; Value = 1 }, @{ Name = 'OtherUsername'; Value = $Value })
+        }
+
+        Test-ConfigConsistency -Config $config | Should -Match "requires an 'OtherUsername' value"
+    }
+
+    It 'reports an error for a null entry in <Category>' -ForEach @(@{ Category = 'Tweaks' }, @{ Category = 'Deployment' }) {
+        $config = [PSCustomObject]@{ Version = '1.0'; $Category = @(@{ Name = 'Some'; Value = $true }, $null) }
+
+        Test-ConfigConsistency -Config $config | Should -Match "$Category entries must contain Name and Value properties"
+    }
+
+    It 'does not require a username for user mode <Index>' -ForEach @(@{ Index = 0 }, @{ Index = 2 }) {
+        $config = [PSCustomObject]@{
+            Version = '1.0'
+            Deployment = @(@{ Name = 'UserSelectionIndex'; Value = $Index }, @{ Name = 'OtherUsername'; Value = '' })
+        }
+
+        Test-ConfigConsistency -Config $config | Should -BeNullOrEmpty
     }
 }
 

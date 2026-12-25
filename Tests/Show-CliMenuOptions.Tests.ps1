@@ -6,9 +6,11 @@ BeforeAll {
     function Add-Parameter { param($Name, $Value) }
     function Save-Settings {}
     function Import-Settings { param($filePath, $expectedVersion) }
-    function Wait-ForKeyPress {}
+    function Wait-ForKeyPress { param($ExitCode) }
     function Show-AppSelectionWindow { $false }
 
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-TargetUserForAppRemoval.ps1')
+    . (Join-Path $PSScriptRoot '..\Scripts\Helpers\Get-FriendlyTargetUserName.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Write-CliHeader.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Write-PendingChanges.ps1')
     . (Join-Path $PSScriptRoot '..\Scripts\CLI\Show-CliAppRemoval.ps1')
@@ -72,11 +74,52 @@ Describe 'Show-CliMenuOptions' {
         }
     }
 
+    It 'names the app removal scope before confirmation: <Expected>' -ForEach @(
+        @{ Target = $null; Expected = 'all users' }
+        @{ Target = 'AllUsers'; Expected = 'all users' }
+        @{ Target = 'CurrentUser'; Expected = 'the current user' }
+        @{ Target = 'Bob'; Expected = 'user Bob' }
+    ) {
+        $script:Params = @{ RemoveApps = $true; Apps = 'Default' }
+        if ($Target) { $script:Params['AppRemovalTarget'] = $Target }
+        $script:ControlParams = @('WhatIf', 'Silent', 'AppRemovalTarget')
+        $script:InputQueue = @('')
+
+        Write-PendingChanges
+
+        Should -Invoke Write-Output -Times 1 -Exactly -ParameterFilter { $InputObject -eq "- Remove 2 apps for ${Expected}:" }
+    }
+
+    It 'names the app removal scope when asking which apps to remove: <Expected>' -ForEach @(
+        @{ Target = $null; Expected = 'all users' }
+        @{ Target = 'CurrentUser'; Expected = 'the current user' }
+    ) {
+        if ($Target) { $script:Params['AppRemovalTarget'] = $Target }
+        $script:InputQueue = @('n')
+
+        Show-CliDefaultModeAppRemovalOptions | Should -Be 'n'
+
+        Should -Invoke Read-Host -Times 1 -Exactly -ParameterFilter { $Prompt -like "*Apps will be removed for $Expected (n/1/2)" }
+    }
+
     It 'returns the saved-settings menu option only when the file is available' {
         $script:InputQueue = @('3')
 
         Show-CliMenuOptions | Should -Be '3'
         Should -Invoke Test-Path -Times 2 -Exactly
+    }
+
+    It 'shows <Menu> again after an empty answer, but exits when there is no input at all' -ForEach @(
+        @{ Menu = 'the main menu'; Command = 'Show-CliMenuOptions' }
+        @{ Menu = 'the app removal question'; Command = 'Show-CliDefaultModeAppRemovalOptions' }
+    ) {
+        Mock Read-Host { if ($script:InputIndex -ge 5) { throw 'The menu loops forever.' }; $script:InputQueue[$script:InputIndex++] }
+        Mock Wait-ForKeyPress { throw "exit $ExitCode" }
+        $script:InputQueue = @('')
+
+        { & $Command } | Should -Throw 'exit 1'
+
+        Should -Invoke Read-Host -Times 2 -Exactly
     }
 
     It 're-prompts after a cancelled manual app selection and accepts no removal' {
@@ -97,6 +140,18 @@ Describe 'Show-CliMenuOptions' {
         Should -Invoke Add-Parameter -Times 1 -Exactly -ParameterFilter { $Name -eq 'Apps' -and $Value -eq 'One.App,Two.App' }
         Should -Invoke Save-Settings -Times 1 -Exactly
         Should -Invoke Read-Host -Times 0 -Exactly
+    }
+
+    It 'names the app removal scope for the selected apps: <Expected>' -ForEach @(
+        @{ Target = $null; Expected = 'all users' }
+        @{ Target = 'CurrentUser'; Expected = 'the current user' }
+    ) {
+        if ($Target) { $script:Params['AppRemovalTarget'] = $Target }
+        $script:Silent = $true
+
+        Show-CliAppRemoval
+
+        Should -Invoke Write-Output -Times 1 -Exactly -ParameterFilter { $InputObject -eq "You have selected 2 apps for removal for $Expected" }
     }
 
     It 'loads saved settings without prompting in silent mode' {
