@@ -109,6 +109,13 @@
       "UndoLabel": "Habilitar Microsoft Copilot",
       "ApplyUndoText": "Habilitando Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Desabilitar Copilot no Word, Excel, PowerPoint e OneNote",
+      "ToolTip": "Isto desabilitará o Copilot, o assistente de IA integrado ao Word, ao Excel, ao PowerPoint e ao OneNote. Você pode reativar o Copilot nas opções de cada aplicativo. Essa configuração não afeta o Outlook.",
+      "ApplyText": "Desabilitando Copilot no Word, Excel, PowerPoint e OneNote",
+      "UndoLabel": "Habilitar Copilot no Word, Excel, PowerPoint e OneNote",
+      "ApplyUndoText": "Habilitando Copilot no Word, Excel, PowerPoint e OneNote"
+    },
     "DisableRecall": {
       "Label": "Desabilitar Windows Recall",
       "ToolTip": "Isto desabilitará o Windows Recall, uma funcionalidade de IA que salva instantâneos da sua tela para que você possa pesquisar suas atividades anteriores. Os instantâneos salvos são excluídos. Isto também desativa o Click to Do, que sugere ações para textos e imagens na tela. Esta funcionalidade usa políticas, então algumas configurações podem aparecer esmaecidas ou exibir \"Gerenciado pela sua organização\".",
@@ -194,6 +201,13 @@
       "ApplyText": "Desabilitando pesquisa web do Bing e integração do Copilot na pesquisa do Windows",
       "UndoLabel": "Habilitar pesquisa web do Bing e integração do Copilot na pesquisa",
       "ApplyUndoText": "Habilitando pesquisa web do Bing e integração do Copilot na pesquisa do Windows"
+    },
+    "DisableCloudSearch": {
+      "Label": "Desabilitar conteúdo da nuvem na pesquisa do Windows",
+      "ToolTip": "Isto impedirá que a pesquisa do Windows pesquise em fontes na nuvem vinculadas à sua conta da Microsoft ou à sua conta corporativa ou de estudante, como OneDrive e SharePoint. A sincronização do OneDrive não é alterada. Esta configuração se aplica a todos os usuários. Esta funcionalidade usa políticas, então algumas configurações podem aparecer esmaecidas ou exibir \"Gerenciado pela sua organização\".",
+      "ApplyText": "Desabilitando conteúdo da nuvem na pesquisa do Windows",
+      "UndoLabel": "Permitir conteúdo da nuvem na pesquisa do Windows",
+      "ApplyUndoText": "Permitindo conteúdo da nuvem na pesquisa do Windows"
     },
     "DisableStoreSearchSuggestions": {
       "Label": "Desabilitar sugestões de apps da Microsoft Store na pesquisa",

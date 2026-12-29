@@ -109,6 +109,13 @@
       "UndoLabel": "Activer Microsoft Copilot",
       "ApplyUndoText": "Activation de Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Désactiver Copilot dans Word, Excel, PowerPoint et OneNote",
+      "ToolTip": "Cela désactive Copilot, l'assistant IA intégré à Word, Excel, PowerPoint et OneNote. Vous pouvez réactiver Copilot dans les options de chaque application. Ce réglage ne concerne pas Outlook.",
+      "ApplyText": "Désactivation de Copilot dans Word, Excel, PowerPoint et OneNote",
+      "UndoLabel": "Activer Copilot dans Word, Excel, PowerPoint et OneNote",
+      "ApplyUndoText": "Activation de Copilot dans Word, Excel, PowerPoint et OneNote"
+    },
     "DisableRecall": {
       "Label": "Désactiver Retrouver (Recall)",
       "ToolTip": "Cela désactive Retrouver (Recall), une fonctionnalité basée sur l'IA qui enregistre des captures instantanées de votre écran pour vous permettre de rechercher dans votre activité passée. Les captures instantanées enregistrées sont supprimées. Cela désactive également Click to Do, qui suggère des actions pour le texte et les images à l'écran. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
@@ -194,6 +201,13 @@
       "ApplyText": "Désactivation de la recherche web Bing et de l'intégration de Copilot dans la recherche Windows",
       "UndoLabel": "Activer la recherche web Bing et l'intégration de Copilot dans la recherche",
       "ApplyUndoText": "Activation de la recherche web Bing et de l'intégration de Copilot dans la recherche Windows"
+    },
+    "DisableCloudSearch": {
+      "Label": "Désactiver le contenu cloud dans la recherche Windows",
+      "ToolTip": "Cela empêche la recherche Windows d'effectuer des recherches dans les sources cloud liées à votre compte Microsoft ou à votre compte professionnel ou scolaire, comme OneDrive et SharePoint. La synchronisation OneDrive n'est pas modifiée. Ce paramètre s’applique à tous les utilisateurs. Cette fonctionnalité utilise des stratégies, certains paramètres peuvent donc apparaître grisés ou afficher « Géré par votre organisation ».",
+      "ApplyText": "Désactivation du contenu cloud dans la recherche Windows",
+      "UndoLabel": "Autoriser le contenu cloud dans la recherche Windows",
+      "ApplyUndoText": "Autorisation du contenu cloud dans la recherche Windows"
     },
     "DisableStoreSearchSuggestions": {
       "Label": "Désactiver les suggestions d'applications du Microsoft Store dans la recherche",

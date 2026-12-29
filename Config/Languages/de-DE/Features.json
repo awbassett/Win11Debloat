@@ -109,6 +109,13 @@
       "UndoLabel": "Microsoft Copilot aktivieren",
       "ApplyUndoText": "Microsoft Copilot wird aktiviert"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Copilot in Word, Excel, PowerPoint und OneNote deaktivieren",
+      "ToolTip": "Hiermit wird der integrierte KI-Assistent Copilot in Word, Excel, PowerPoint und OneNote deaktiviert. Sie können Copilot in den Optionen jeder App wieder aktivieren. Outlook ist davon ausgenommen.",
+      "ApplyText": "Copilot in Word, Excel, PowerPoint und OneNote wird deaktiviert",
+      "UndoLabel": "Copilot in Word, Excel, PowerPoint und OneNote aktivieren",
+      "ApplyUndoText": "Copilot in Word, Excel, PowerPoint und OneNote wird aktiviert"
+    },
     "DisableRecall": {
       "Label": "Windows Recall deaktivieren",
       "ToolTip": "Hiermit wird Windows Recall deaktiviert, eine KI-gestützte Funktion, die Momentaufnahmen Ihres Bildschirms speichert, damit Sie Ihre bisherigen Aktivitäten durchsuchen können. Bereits gespeicherte Momentaufnahmen werden gelöscht. Außerdem wird Click to Do deaktiviert, das Aktionen für Texte und Bilder auf dem Bildschirm vorschlägt. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
@@ -194,6 +201,13 @@
       "ApplyText": "Bing-Websuche und Copilot-Integration in der Windows-Suche werden deaktiviert",
       "UndoLabel": "Bing-Websuche und Copilot-Integration in der Suche aktivieren",
       "ApplyUndoText": "Bing-Websuche und Copilot-Integration in der Windows-Suche werden aktiviert"
+    },
+    "DisableCloudSearch": {
+      "Label": "Cloudinhalte in der Windows-Suche deaktivieren",
+      "ToolTip": "Hiermit wird verhindert, dass die Windows-Suche Cloudquellen durchsucht, die mit Ihrem Microsoft-Konto oder Ihrem Geschäfts-, Schul- oder Unikonto verknüpft sind, z. B. OneDrive und SharePoint. Die OneDrive-Synchronisierung wird nicht geändert. Diese Einstellung gilt für alle Benutzer. Diese Funktion verwendet Richtlinien, daher werden einige Einstellungen möglicherweise ausgegraut oder als „Von Ihrer Organisation verwaltet“ angezeigt.",
+      "ApplyText": "Cloudinhalte in der Windows-Suche werden deaktiviert",
+      "UndoLabel": "Cloudinhalte in der Windows-Suche zulassen",
+      "ApplyUndoText": "Cloudinhalte in der Windows-Suche werden zugelassen"
     },
     "DisableStoreSearchSuggestions": {
       "Label": "App-Vorschläge des Microsoft Store in der Suche deaktivieren",

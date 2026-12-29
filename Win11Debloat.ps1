@@ -38,6 +38,7 @@ param (
     [switch]$DisableDeliveryOptimization,
     [switch]$DisableDeviceAutoAppDownload,
     [switch]$DisableBing,
+    [switch]$DisableCloudSearch,
     [switch]$DisableNotifications,
     [switch]$DisableStoreSearchSuggestions,
     [switch]$DisableDesktopSpotlight,
@@ -71,6 +72,7 @@ param (
     [switch]$HideStartUserInformation,
     [switch]$DisableStartWebView2,
     [switch]$DisableCopilot,
+    [switch]$DisableOfficeCopilot,
     [switch]$DisableRecall,
     [switch]$DisableClickToDo, # Deprecated: now part of DisableRecall
     [switch]$DisableAISvcAutoStart,
@@ -201,7 +203,7 @@ if (-not $isAdmin) {
 }
 
 # Define script-level variables & paths
-$script:Version = "2026.12.28"
+$script:Version = "2026.12.28-r2"
 $configPath = Join-Path $PSScriptRoot 'Config'
 # Deployment environments such as SCCM task sequences may not define LOCALAPPDATA.
 if ([string]::IsNullOrWhiteSpace($env:LOCALAPPDATA)) {

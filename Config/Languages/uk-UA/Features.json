@@ -109,6 +109,13 @@
       "UndoLabel": "Увімкнути Microsoft Copilot",
       "ApplyUndoText": "Увімкнення Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Вимкнути Copilot у Word, Excel, PowerPoint і OneNote",
+      "ToolTip": "Вимикає вбудованого ШІ-помічника Copilot у Word, Excel, PowerPoint і OneNote. Ви можете знову ввімкнути Copilot у параметрах кожної програми. Цей параметр не впливає на Outlook.",
+      "ApplyText": "Вимкнення Copilot у Word, Excel, PowerPoint і OneNote",
+      "UndoLabel": "Увімкнути Copilot у Word, Excel, PowerPoint і OneNote",
+      "ApplyUndoText": "Увімкнення Copilot у Word, Excel, PowerPoint і OneNote"
+    },
     "DisableRecall": {
       "Label": "Вимкнути Пригадування (Recall)",
       "ToolTip": "Вимикає Пригадування (Recall) — функцію на базі ШІ, яка зберігає знімки вашого екрана для пошуку по минулій активності. Усі збережені знімки видаляються. Також вимикає функцію «Дія клацанням» (Click to Do), яка пропонує дії для тексту та зображень на екрані. Ця функція використовує політики, тому деякі параметри можуть бути неактивними або показувати напис «керується вашою організацією».",
@@ -187,6 +194,13 @@
       "ApplyText": "Вимкнення вебпошуку Bing та інтеграції Copilot у пошуку Windows",
       "UndoLabel": "Увімкнути вебпошук Bing та інтеграцію Copilot у пошуку",
       "ApplyUndoText": "Увімкнення вебпошуку Bing та інтеграції Copilot у пошуку Windows"
+    },
+    "DisableCloudSearch": {
+      "Label": "Вимкнути хмарний вміст у пошуку Windows",
+      "ToolTip": "Забороняє пошуку Windows шукати в хмарних джерелах, пов'язаних із вашим обліковим записом Microsoft або робочим чи навчальним обліковим записом, наприклад у OneDrive і SharePoint. Синхронізація OneDrive не змінюється. Цей параметр застосовується до всіх користувачів. Ця функція використовує політики, тому деякі параметри можуть бути неактивними або показувати напис «керується вашою організацією».",
+      "ApplyText": "Вимкнення хмарного вмісту в пошуку Windows",
+      "UndoLabel": "Дозволити хмарний вміст у пошуку Windows",
+      "ApplyUndoText": "Надання дозволу на хмарний вміст у пошуку Windows"
     },
     "DisableStoreSearchSuggestions": {
       "Label": "Вимкнути пропозиції програм Microsoft Store у пошуку",

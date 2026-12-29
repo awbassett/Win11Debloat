@@ -109,6 +109,13 @@
       "UndoLabel": "Enable Microsoft Copilot",
       "ApplyUndoText": "Enabling Microsoft Copilot"
     },
+    "DisableOfficeCopilot": {
+      "Label": "Disable Copilot in Word, Excel, PowerPoint & OneNote",
+      "ToolTip": "This will disable the built-in Copilot AI assistant in Word, Excel, PowerPoint and OneNote. You can turn it back on in each app's options. Outlook is not affected.",
+      "ApplyText": "Disabling Copilot in Word, Excel, PowerPoint & OneNote",
+      "UndoLabel": "Enable Copilot in Word, Excel, PowerPoint & OneNote",
+      "ApplyUndoText": "Enabling Copilot in Word, Excel, PowerPoint & OneNote"
+    },
     "DisableRecall": {
       "Label": "Disable Windows Recall",
       "ToolTip": "This will disable Windows Recall, an AI-powered feature that saves snapshots of your screen so you can search your past activity. Any saved snapshots are deleted. This also turns off Click to Do, which suggests actions for text and images on your screen. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
@@ -187,6 +194,13 @@
       "ApplyText": "Disabling Bing web search & Copilot integration in Windows search",
       "UndoLabel": "Enable Bing web search & Copilot integration in search",
       "ApplyUndoText": "Enabling Bing web search & Copilot integration in Windows search"
+    },
+    "DisableCloudSearch": {
+      "Label": "Disable cloud content in Windows Search",
+      "ToolTip": "This will stop Windows search from searching cloud sources linked to your Microsoft account or your work or school account, such as OneDrive and SharePoint. It does not change OneDrive sync. This setting applies to all users. This feature uses policies, so some settings may appear greyed out or show \"managed by your organization.\"",
+      "ApplyText": "Disabling cloud content in Windows Search",
+      "UndoLabel": "Allow cloud content in Windows Search",
+      "ApplyUndoText": "Allowing cloud content in Windows Search"
     },
     "DisableStoreSearchSuggestions": {
       "Label": "Disable Microsoft Store app suggestions in search",
